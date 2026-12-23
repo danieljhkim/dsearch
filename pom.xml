@@ -36,6 +36,8 @@
         <tomcat.version>11.0.29</tomcat.version>
         <grpc.version>1.85.1</grpc.version>
         <protobuf.version>3.25.9</protobuf.version>
+        <!-- Guava is transitive via grpc-netty-shaded; pinned to the patched release for CVE-2026-102554. -->
+        <guava.version>33.7.2-android</guava.version>
         <lucene.version>10.5.2</lucene.version>
         <lombok.version>1.18.48</lombok.version>
         <junit.jupiter.version>5.14.4</junit.jupiter.version>
@@ -158,6 +160,14 @@
                 <groupId>com.google.protobuf</groupId>
                 <artifactId>protobuf-java</artifactId>
                 <version>${protobuf.version}</version>
+            </dependency>
+
+            <!-- Guava reaches dk.index-node transitively through grpc-netty-shaded. Explicit management
+                 pins the patched release for GHSA-xxph-c9ww-hj94 / CVE-2026-102554. -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
             </dependency>
 
             <!--      observability      -->
