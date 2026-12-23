@@ -17,6 +17,8 @@
         <!-- Fresh JaCoCo baseline: 337/474 lines and 134/201 branches. -->
         <coverage.minimum.line>0.7100</coverage.minimum.line>
         <coverage.minimum.branch>0.6660</coverage.minimum.branch>
+        <!-- Guava 33.7.2-android is the first patched version for GHSA-xxph-c9ww-hj94 (CVE-2026-102554). -->
+        <guava.version>33.7.2-android</guava.version>
     </properties>
 
     <dependencies>
@@ -31,6 +33,12 @@
         <dependency>
             <groupId>io.grpc</groupId>
             <artifactId>grpc-protobuf</artifactId>
+        </dependency>
+        <!-- Direct declaration: grpc otherwise brings an older guava transitively. -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
         </dependency>
         <dependency>
             <groupId>com.danieljhkim.dsearch</groupId>
