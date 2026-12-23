@@ -38,6 +38,13 @@
             <artifactId>tokenizers</artifactId>
         </dependency>
 
+        <!-- Keep the resolved Guava release above CVE-2026-102554's affected range. -->
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>33.7.2-jre</version>
+        </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
