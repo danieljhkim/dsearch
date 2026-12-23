@@ -36,6 +36,8 @@
         <tomcat.version>11.0.29</tomcat.version>
         <grpc.version>1.85.1</grpc.version>
         <protobuf.version>3.25.9</protobuf.version>
+        <!-- Transitive via gRPC. 33.6.0-android (resolved before this change) is affected by GHSA-xxph-c9ww-hj94. -->
+        <guava.version>33.7.2-android</guava.version>
         <lucene.version>10.5.2</lucene.version>
         <lombok.version>1.18.48</lombok.version>
         <junit.jupiter.version>5.14.4</junit.jupiter.version>
@@ -134,6 +136,14 @@
                 <groupId>org.apache.tomcat</groupId>
                 <artifactId>tomcat-annotations-api</artifactId>
                 <version>${tomcat.version}</version>
+            </dependency>
+
+            <!-- Guava is not declared by any module; gRPC pulls it in transitively. Pinned here so every module
+                 resolves the patched -android build that gRPC already uses. -->
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>${guava.version}</version>
             </dependency>
 
             <!-- gRPC -->
