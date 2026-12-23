@@ -25,6 +25,12 @@
             <artifactId>grpc-netty-shaded</artifactId>
         </dependency>
         <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+        <dependency>
             <groupId>com.danieljhkim.dsearch</groupId>
             <artifactId>dk.proto</artifactId>
             <version>${project.version}</version>
